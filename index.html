@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nur AI – İslami Yaşam Rehberi | Islamic Life Guide</title>
+    <meta name="description" content="Nur AI - Yapay zeka destekli İslami yaşam rehberi. Namaz vakitleri, Kur'an-ı Kerim, dualar ve daha fazlası.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg: #0A0F1E;
+            --card: #1E1B4B;
+            --gold: #FBBF24;
+            --gold-dim: #F59E0B;
+            --text: #E0D6FF;
+            --text-dim: rgba(224, 214, 255, 0.6);
+            --purple: #4C1D95;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- NAV --- */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 15, 30, 0.8);
+            border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+            padding: 16px 32px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .nav-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px; font-weight: 700; color: var(--gold);
+        }
+        .nav-links { display: flex; gap: 24px; align-items: center; }
+        .nav-links a {
+            color: var(--text-dim); text-decoration: none; font-size: 14px;
+            font-weight: 500; transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .lang-btn {
+            background: rgba(251, 191, 36, 0.1); color: var(--gold);
+            border: 1px solid rgba(251, 191, 36, 0.3); padding: 6px 14px;
+            border-radius: 20px; cursor: pointer; font-size: 13px; font-weight: 600;
+            transition: all 0.3s;
+        }
+        .lang-btn:hover { background: rgba(251, 191, 36, 0.2); }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            text-align: center; padding: 120px 32px 80px;
+            position: relative;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(76, 29, 149, 0.3) 0%, transparent 60%),
+                        radial-gradient(circle at 70% 70%, rgba(251, 191, 36, 0.1) 0%, transparent 50%);
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 700px; }
+        .hero-icon {
+            width: 120px; height: 120px; border-radius: 32px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 40px; font-size: 60px;
+            box-shadow: 0 20px 60px rgba(251, 191, 36, 0.3);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(42px, 8vw, 72px); font-weight: 700;
+            margin-bottom: 24px;
+            background: linear-gradient(135deg, #fff, var(--gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .hero p { font-size: 18px; color: var(--text-dim); max-width: 500px; margin: 0 auto 40px; }
+        .cta-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+            color: var(--bg); padding: 16px 36px; border-radius: 50px;
+            font-size: 16px; font-weight: 700; text-decoration: none;
+            box-shadow: 0 10px 40px rgba(251, 191, 36, 0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(251, 191, 36, 0.4); }
+
+        /* --- FEATURES --- */
+        .features { padding: 100px 32px; }
+        .section-title {
+            text-align: center; font-family: 'Playfair Display', serif;
+            font-size: 36px; margin-bottom: 16px;
+        }
+        .section-sub { text-align: center; color: var(--text-dim); margin-bottom: 60px; font-size: 16px; }
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px; max-width: 1000px; margin: 0 auto;
+        }
+        .feature-card {
+            background: linear-gradient(135deg, rgba(30, 27, 75, 0.8), rgba(76, 29, 149, 0.3));
+            border: 1px solid rgba(251, 191, 36, 0.1);
+            border-radius: 20px; padding: 32px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-4px); border-color: rgba(251, 191, 36, 0.3); }
+        .feature-icon { font-size: 36px; margin-bottom: 16px; }
+        .feature-card h3 { font-size: 18px; margin-bottom: 8px; font-weight: 700; }
+        .feature-card p { font-size: 14px; color: var(--text-dim); line-height: 1.6; }
+
+        /* --- DOWNLOAD --- */
+        .download {
+            padding: 100px 32px; text-align: center;
+            background: linear-gradient(180deg, transparent, rgba(76, 29, 149, 0.15), transparent);
+        }
+        .store-badge { height: 54px; margin: 8px; transition: transform 0.3s; }
+        .store-badge:hover { transform: scale(1.05); }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 48px 32px; border-top: 1px solid rgba(251, 191, 36, 0.1);
+            text-align: center;
+        }
+        .footer-links { display: flex; justify-content: center; gap: 32px; margin-bottom: 24px; flex-wrap: wrap; }
+        .footer-links a { color: var(--text-dim); text-decoration: none; font-size: 14px; }
+        .footer-links a:hover { color: var(--gold); }
+        .footer-copy { color: var(--text-dim); font-size: 12px; }
+
+        /* --- LANG --- */
+        [data-lang="en"] { display: none; }
+        body.en [data-lang="en"] { display: initial; }
+        body.en [data-lang="tr"] { display: none; }
+
+        @media (max-width: 768px) {
+            nav { padding: 12px 16px; }
+            .nav-links { gap: 12px; }
+            .hero { padding: 100px 20px 60px; }
+            .features { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">🌙 Nur AI</div>
+        <div class="nav-links">
+            <a href="privacy.html"><span data-lang="tr">Gizlilik</span><span data-lang="en">Privacy</span></a>
+            <a href="terms.html"><span data-lang="tr">Kullanım Şartları</span><span data-lang="en">Terms</span></a>
+            <a href="support.html"><span data-lang="tr">Destek</span><span data-lang="en">Support</span></a>
+            <button class="lang-btn" onclick="toggleLang()">EN / TR</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-icon">🌙</div>
+            <h1>
+                <span data-lang="tr">İslami Yaşam Rehberi</span>
+                <span data-lang="en">Islamic Life Guide</span>
+            </h1>
+            <p>
+                <span data-lang="tr">Yapay zeka destekli namaz vakitleri, Kur'an-ı Kerim, dualar, zikirmatik ve daha fazlası. Maneviyatınızı güçlendirin.</span>
+                <span data-lang="en">AI-powered prayer times, Holy Quran, duas, dhikr counter, and more. Strengthen your spirituality.</span>
+            </p>
+            <a href="https://apps.apple.com/app/nur-ai/id6741068285" class="cta-btn">
+                <span data-lang="tr">App Store'dan İndir</span>
+                <span data-lang="en">Download on App Store</span>
+                →
+            </a>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2 class="section-title">
+            <span data-lang="tr">Özellikler</span>
+            <span data-lang="en">Features</span>
+        </h2>
+        <p class="section-sub">
+            <span data-lang="tr">İslami yaşamınızı kolaylaştıran her şey tek bir uygulamada</span>
+            <span data-lang="en">Everything to enrich your Islamic life, in one app</span>
+        </p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3><span data-lang="tr">İslami Yapay Zeka</span><span data-lang="en">Islamic AI Assistant</span></h3>
+                <p><span data-lang="tr">Dini sorularınıza Kur'an ve hadis kaynaklı güvenilir yanıtlar alın.</span><span data-lang="en">Get reliable answers to your religious questions sourced from Quran and Hadith.</span></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🕌</div>
+                <h3><span data-lang="tr">Namaz Vakitleri</span><span data-lang="en">Prayer Times</span></h3>
+                <p><span data-lang="tr">Konumunuza özel namaz vakitleri, ezan sesleri ve geri sayım.</span><span data-lang="en">Location-based prayer times with adhan sounds and countdown.</span></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3><span data-lang="tr">Kur'an-ı Kerim</span><span data-lang="en">Holy Quran</span></h3>
+                <p><span data-lang="tr">Ünlü hafızların sesinden dinleyin, Arapça metin ve meal ile okuyun.</span><span data-lang="en">Listen from famous reciters, read with Arabic text and translation.</span></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤲</div>
+                <h3><span data-lang="tr">Dualar</span><span data-lang="en">Duas</span></h3>
+                <p><span data-lang="tr">Günlük dualar, namaz duaları ve özel dualar koleksiyonu.</span><span data-lang="en">Daily duas, prayer duas, and special duas collection.</span></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📿</div>
+                <h3><span data-lang="tr">Zikirmatik</span><span data-lang="en">Dhikr Counter</span></h3>
+                <p><span data-lang="tr">Dijital zikirmatik ile zikir ve tesbih çekin, ilerlemenizi takip edin.</span><span data-lang="en">Digital dhikr counter to track your remembrance of Allah.</span></p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧭</div>
+                <h3><span data-lang="tr">Kıble Pusulası</span><span data-lang="en">Qibla Compass</span></h3>
+                <p><span data-lang="tr">Nerede olursanız olun Kıble yönünü kolayca bulun.</span><span data-lang="en">Easily find the Qibla direction wherever you are.</span></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="download" id="download">
+        <h2 class="section-title">
+            <span data-lang="tr">Hemen İndirin</span>
+            <span data-lang="en">Download Now</span>
+        </h2>
+        <p class="section-sub">
+            <span data-lang="tr">iOS için ücretsiz olarak indirin</span>
+            <span data-lang="en">Free download for iOS</span>
+        </p>
+        <a href="https://apps.apple.com/app/nur-ai/id6741068285">
+            <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on App Store" class="store-badge">
+        </a>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="privacy.html"><span data-lang="tr">Gizlilik Politikası</span><span data-lang="en">Privacy Policy</span></a>
+            <a href="terms.html"><span data-lang="tr">Kullanım Şartları</span><span data-lang="en">Terms of Use</span></a>
+            <a href="support.html"><span data-lang="tr">Destek</span><span data-lang="en">Support</span></a>
+        </div>
+        <p class="footer-copy">© 2026 Nur AI. <span data-lang="tr">Tüm hakları saklıdır.</span><span data-lang="en">All rights reserved.</span></p>
+    </footer>
+
+    <script>
+        function toggleLang() {
+            document.body.classList.toggle('en');
+            localStorage.setItem('lang', document.body.classList.contains('en') ? 'en' : 'tr');
+        }
+        if (localStorage.getItem('lang') === 'en') document.body.classList.add('en');
+    </script>
+</body>
+</html>

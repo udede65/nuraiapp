@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destek - Nur AI | Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0F1E;
+            color: #E0D6FF;
+            line-height: 1.8;
+        }
+
+        nav {
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+        }
+
+        .nav-brand {
+            font-size: 20px;
+            font-weight: 700;
+            color: #FBBF24;
+            text-decoration: none;
+        }
+
+        .lang-btn {
+            background: rgba(251, 191, 36, 0.1);
+            color: #FBBF24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 24px;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #FBBF24;
+            margin-bottom: 32px;
+        }
+
+        h2 {
+            font-size: 22px;
+            color: #FBBF24;
+            margin: 32px 0 16px;
+        }
+
+        p,
+        li {
+            color: rgba(224, 214, 255, 0.8);
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        a {
+            color: #FBBF24;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, rgba(30, 27, 75, 0.8), rgba(76, 29, 149, 0.3));
+            border: 1px solid rgba(251, 191, 36, 0.15);
+            border-radius: 20px;
+            padding: 32px;
+            margin: 24px 0;
+        }
+
+        .contact-card h3 {
+            color: #FBBF24;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .faq {
+            margin: 24px 0;
+        }
+
+        .faq-item {
+            background: rgba(30, 27, 75, 0.5);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(251, 191, 36, 0.08);
+        }
+
+        .faq-item h3 {
+            color: #E0D6FF;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .faq-item p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px;
+            color: rgba(224, 214, 255, 0.4);
+            font-size: 12px;
+            border-top: 1px solid rgba(251, 191, 36, 0.1);
+        }
+
+        [data-lang="en"] {
+            display: none;
+        }
+
+        body.en [data-lang="en"] {
+            display: block;
+        }
+
+        body.en [data-lang="tr"] {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <a href="index.html" class="nav-brand">🌙 Nur AI</a>
+        <button class="lang-btn" onclick="toggleLang()">EN / TR</button>
+    </nav>
+
+    <div class="container" data-lang="tr">
+        <h1>Destek</h1>
+
+        <div class="contact-card">
+            <h3>📧 Bize Ulaşın</h3>
+            <p>Her türlü soru, öneri ve geri bildiriminiz için bize e-posta gönderin:</p>
+            <p><a href="mailto:support@islamai.app">support@islamai.app</a></p>
+        </div>
+
+        <h2>Sıkça Sorulan Sorular</h2>
+        <div class="faq">
+            <div class="faq-item">
+                <h3>Premium aboneliğimi nasıl iptal edebilirim?</h3>
+                <p>iOS Ayarlar > Apple ID > Abonelikler bölümünden Nur AI aboneliğinizi yönetebilir veya iptal
+                    edebilirsiniz.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Namaz vakitleri doğru mu?</h3>
+                <p>Namaz vakitleri konumunuza ve seçtiğiniz hesaplama yöntemine göre belirlenir. Doğru sonuçlar için
+                    konum izni verdiğinizden emin olun.</p>
+            </div>
+            <div class="faq-item">
+                <h3>AI asistanı ne kadar güvenilir?</h3>
+                <p>Yapay zeka asistanımız Kur'an ve hadis kaynaklarına dayalı bilgi sunar, ancak resmi dini fetva
+                    niteliği taşımaz. Önemli konularda din alimleriyle görüşmenizi öneririz.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Hesabımı nasıl silebilirim?</h3>
+                <p>Uygulama içinden Profil > Ayarlar > Hesabımı Sil bölümünden hesabınızı ve tüm verilerinizi
+                    silebilirsiniz.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Satın alımlarımı geri yükleyebilir miyim?</h3>
+                <p>Evet, Paywall ekranındaki "Geri Yükle" butonuna dokunarak önceki satın alımlarınızı geri
+                    yükleyebilirsiniz.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" data-lang="en">
+        <h1>Support</h1>
+
+        <div class="contact-card">
+            <h3>📧 Contact Us</h3>
+            <p>For any questions, suggestions, or feedback, email us at:</p>
+            <p><a href="mailto:support@islamai.app">support@islamai.app</a></p>
+        </div>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq">
+            <div class="faq-item">
+                <h3>How can I cancel my premium subscription?</h3>
+                <p>Go to iOS Settings > Apple ID > Subscriptions to manage or cancel your Nur AI subscription.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Are prayer times accurate?</h3>
+                <p>Prayer times are determined based on your location and selected calculation method. Make sure to
+                    grant location permission for accurate results.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How reliable is the AI assistant?</h3>
+                <p>Our AI assistant provides information based on Quran and Hadith sources, but it does not constitute
+                    official religious rulings. We recommend consulting religious scholars for important matters.</p>
+            </div>
+            <div class="faq-item">
+                <h3>How can I delete my account?</h3>
+                <p>You can delete your account and all data from the app: Profile > Settings > Delete Account.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Can I restore my purchases?</h3>
+                <p>Yes, tap the "Restore" button on the Paywall screen to restore your previous purchases.</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>© 2026 Nur AI</footer>
+    <script>
+        function toggleLang() { document.body.classList.toggle('en'); localStorage.setItem('lang', document.body.classList.contains('en') ? 'en' : 'tr'); }
+        if (localStorage.getItem('lang') === 'en') document.body.classList.add('en');
+    </script>
+</body>
+
+</html>
